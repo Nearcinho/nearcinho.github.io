@@ -774,6 +774,24 @@ address { font-style: normal; }
 .mv-item h3 { font-family: var(--font-sans); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--bronze); margin-bottom: 12px; }
 .mv-item p { font-size: 16.5px; line-height: 1.68; color: var(--body); margin: 0; }
 
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(36px, 5vw, 76px);
+  row-gap: 40px;
+  align-items: start;
+}
+.about-intro-left { grid-column: 1 / span 6; }
+.about-intro-left .h2-statement { margin-bottom: 20px; }
+.about-intro-lead { font-size: 17.5px; line-height: 1.68; color: var(--body); margin: 0; max-width: 56ch; }
+.about-firma-below { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line-dark); }
+.about-firma-below .aside-note { margin-bottom: 16px; max-width: 38ch; }
+.about-mv { grid-column: 7 / span 6; grid-template-columns: 1fr; gap: 30px; margin: 0; }
+@media (max-width: 960px) {
+  .about-intro-grid { grid-template-columns: 1fr; }
+  .about-intro-left, .about-mv { grid-column: 1 / -1; }
+}
+
 .section-areas-home { border-top: 1px solid var(--line-dark); }
 .practice-interactive {
   display: grid;
