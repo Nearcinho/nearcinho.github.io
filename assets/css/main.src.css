@@ -1578,3 +1578,40 @@ address { font-style: normal; }
   }
   .reveal-ready { opacity: 1 !important; transform: none !important; }
 }
+
+/* Dirección y navegación por especialidad */
+.director-portrait{margin:0;align-self:start}
+.director-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.director-portrait figcaption{font-size:13px;color:#526173;margin-top:10px;line-height:1.45}
+.hero-home .h1-hero{margin-bottom:22px}
+.hero-home .hero-lead{max-width:51ch}
+.footer-wordmark-shape{background-color:#22445f}
+.footer-contact-links a{font-size:16px}
+.footer-contact-links a[data-track="click_whatsapp"]{color:var(--gold-light);font-weight:700}
+.practice-mobile{display:none}
+@media(max-width:1023px){
+ .director-portrait{margin:0 auto 32px;width:min(100%,410px)}
+ .practice-list.enhanced .practice-row{display:none}
+ .practice-mobile{display:block;color:var(--navy)}
+ .practice-mobile summary{display:flex;align-items:center;gap:14px;padding:20px 10px;cursor:pointer;list-style:none;font:400 23px/1.15 var(--font-serif)}
+ .practice-mobile summary::-webkit-details-marker{display:none}
+ .practice-mobile summary::before{content:attr(data-number);font:500 15px var(--font-serif);color:#785c2f}
+ .practice-mobile summary::after{content:"+";margin-left:auto}
+ .practice-mobile[open] summary::after{content:"−"}
+ .practice-mobile img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 32%}
+ .practice-mobile p{font-size:16px;line-height:1.6;margin:14px 0}
+ .practice-panel{padding:0 12px 22px;animation:openArea .22s ease-out}
+ .practice-panel a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;color:var(--navy);font-weight:650;text-decoration:underline;text-underline-offset:4px}
+ .practice-list.enhanced .practice-item{box-shadow:none;background:transparent}
+ .practice-list.enhanced .practice-item:has(details[open]){background:#efede6}
+}
+@keyframes openArea{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.practice-panel{animation:none}}
+@media(max-width:600px){
+ .hero-stats .stats-strip{padding:20px 56px 0 16px;row-gap:22px}
+ .stats-strip .stat-item{padding-inline:6px;min-width:0}
+ .stats-strip .stat-item dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .stats-strip .stat-item dd{max-width:118px}
+ .stat-big{font-size:clamp(26px,8vw,34px)}
+ .director-role{text-wrap:balance}
+}

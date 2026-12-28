@@ -162,6 +162,40 @@ var triggers = Array.prototype.slice.call(practiceList.querySelectorAll('[data-p
 var items = Array.prototype.slice.call(practiceList.querySelectorAll('[data-practice-item]'));
 var slides = Array.prototype.slice.call(document.querySelectorAll('[data-practice-slide]'));
 var caption = document.querySelector('[data-practice-caption-text]');
+if (slides.length === triggers.length) {
+triggers.forEach(function (link, i) {
+var details = document.createElement('details');
+details.className = 'practice-mobile';
+details.setAttribute('name', 'especialidades');
+var summary = document.createElement('summary');
+summary.textContent = link.dataset.label;
+summary.dataset.number = String(i + 1).padStart(2, '0');
+var panel = document.createElement('div');
+panel.className = 'practice-panel';
+var copy = document.createElement('p');
+copy.textContent = link.querySelector('.practice-desc').textContent;
+var more = document.createElement('a');
+more.href = link.href;
+more.textContent = 'Ver servicio';
+var contact = document.createElement('a');
+contact.href = '/contacto/?area=' + link.pathname.split('/').filter(Boolean).pop();
+contact.textContent = 'Solicitar consulta';
+contact.dataset.track = 'cta_consulta_area';
+panel.append(copy, more, contact);
+details.append(summary, panel);
+details.addEventListener('toggle', function () {
+if (!details.open) return;
+activate(i);
+if (!panel.querySelector('img')) {
+var picture = slides[i].querySelector('picture').cloneNode(true);
+picture.querySelectorAll('source').forEach(function (src) { src.sizes = '(max-width: 720px) 90vw, 760px'; });
+panel.prepend(picture);
+}
+});
+items[i].append(details);
+});
+practiceList.classList.add('enhanced');
+}
 var current = 0;
 var activate = function (idx) {
 if (idx === current && items[idx].classList.contains('is-active')) return;
@@ -377,7 +411,7 @@ container.focus();
 track('form_prepared', { content_category: areaSelect.value });
 container.querySelectorAll('[data-result-channel]').forEach(function (a) {
 a.addEventListener('click', function () {
-track('consulta_sent_channel', { content_category: areaSelect.value });
+track('click_' + a.getAttribute('data-result-channel'), { content_category: areaSelect.value, source: 'form' });
 });
 });
 container.querySelector('[data-edit-form]').addEventListener('click', function () {
