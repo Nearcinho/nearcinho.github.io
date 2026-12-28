@@ -1148,6 +1148,12 @@ address { font-style: normal; }
 .deliverables-list li { position: relative; padding: 9px 0 9px 22px; font-size: 16px; line-height: 1.55; color: var(--body); border-bottom: 1px solid rgba(7, 27, 46, 0.07); }
 .deliverables-list li:last-child { border-bottom: 0; }
 .deliverables-list li::before { content: ''; position: absolute; left: 0; top: 18px; width: 9px; height: 1.5px; background: var(--gold); }
+.official-docs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; align-items: start; }
+.official-docs-col { border-top: 1px solid var(--line-dark); padding-top: 22px; }
+.official-docs-col h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.45rem; line-height: 1.2; color: var(--navy); margin: 0 0 14px; }
+@media (max-width: 960px) {
+  .official-docs-grid { grid-template-columns: 1fr; gap: 30px; }
+}
 
 .clients-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid var(--line-light); }
 .client-col { padding: 28px 26px 0 26px; border-left: 1px solid var(--line-light); }
