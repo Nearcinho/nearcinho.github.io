@@ -1154,17 +1154,11 @@ address { font-style: normal; }
 .docs-head-compact .h2 { margin-bottom: 0; }
 .docs-head-note { max-width: 360px; margin: 0 0 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
 .docs-panel { display: grid; grid-template-columns: 1.32fr 0.94fr 1.2fr; background: #FFFFFF; border: 1px solid rgba(7, 27, 46, 0.13); }
-.docs-col { display: flex; flex-direction: column; border-left: 1px solid rgba(7, 27, 46, 0.11); }
+.docs-col { border-left: 1px solid rgba(7, 27, 46, 0.11); }
 .docs-col:first-child { border-left: 0; }
-.docs-col-head { min-height: 62px; background: rgba(7, 27, 46, 0.035); padding: 13px 20px; border-bottom: 1px solid rgba(7, 27, 46, 0.11); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.docs-col-head { min-height: 60px; background: rgba(7, 27, 46, 0.035); padding: 14px 20px; border-bottom: 1px solid rgba(7, 27, 46, 0.11); display: flex; align-items: center; }
 .docs-col-head h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.12rem; line-height: 1.25; color: var(--navy); margin: 0; }
-.docs-count { flex-shrink: 0; min-width: 26px; height: 24px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--navy); background: rgba(181, 154, 109, 0.2); }
-.docs-compact-list { list-style: none; margin: 0; padding: 8px 20px; flex: 1 1 auto; }
-.docs-compact-list li { position: relative; padding: 6px 0 6px 15px; font-size: 14px; line-height: 1.42; color: var(--body); border-bottom: 1px solid rgba(7, 27, 46, 0.07); }
-.docs-compact-list li:last-child { border-bottom: 0; }
-.docs-compact-list li::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 1.5px; background: var(--gold); }
-.docs-col-foot { padding: 14px 20px 18px; border-top: 1px solid rgba(7, 27, 46, 0.07); }
-.docs-col-foot .link-underline { font-size: 13.5px; white-space: nowrap; }
+.docs-compact-list { list-style: none; margin: 0; padding: 10px 20px 18px; }
 .svc-list-panel { margin-top: 40px; background: #FFFFFF; border: 1px solid rgba(7, 27, 46, 0.13); }
 .svc-list-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 26px; background: rgba(7, 27, 46, 0.035); border-bottom: 1px solid rgba(7, 27, 46, 0.11); }
 .svc-list-head h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.28rem; line-height: 1.25; color: var(--navy); margin: 0 0 4px; }
