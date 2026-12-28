@@ -169,8 +169,11 @@
   <div class="container">
     <div class="director-grid page-director-grid">
       <figure class="director-visual director-portrait" data-reveal>
-        <img src="/assets/img/jorge-cuevas.webp" width="920" height="1150" loading="lazy" decoding="async" alt="Retrato del Mtro. Jorge Cuevas Castro, director general de JOCC">
-        <figcaption>Retrato recreado con IA a partir de un video del director.</figcaption>
+        <picture>
+          <source type="image/avif" srcset="/assets/img/jorge-cuevas-560.avif 560w, /assets/img/jorge-cuevas-800.avif 800w, /assets/img/jorge-cuevas-1120.avif 1120w" sizes="(max-width: 960px) 92vw, 42vw">
+          <source type="image/webp" srcset="/assets/img/jorge-cuevas-560.webp 560w, /assets/img/jorge-cuevas-800.webp 800w, /assets/img/jorge-cuevas-1120.webp 1120w" sizes="(max-width: 960px) 92vw, 42vw">
+          <img src="/assets/img/jorge-cuevas.webp" width="1120" height="1400" loading="lazy" decoding="async" alt="Retrato del Mtro. Jorge Cuevas Castro, director general de JOCC">
+        </picture>
       </figure>
       <div class="director-content" data-reveal>
         <p class="eyebrow">Dirección jurídica</p>

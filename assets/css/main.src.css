@@ -1581,8 +1581,8 @@ address { font-style: normal; }
 
 /* Dirección y navegación por especialidad */
 .director-portrait{margin:0;align-self:start}
-.director-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.director-portrait figcaption{font-size:13px;color:#526173;margin-top:10px;line-height:1.45}
+.director-portrait picture{display:block;width:100%}
+.director-portrait img{display:block;width:100%;height:auto;aspect-ratio:auto}
 .hero-home .h1-hero{margin-bottom:22px}
 .hero-home .hero-lead{max-width:51ch}
 .footer-wordmark-shape{background-color:#22445f}
