@@ -1335,7 +1335,7 @@ address { font-style: normal; }
 .field label { display: block; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
 .req { color: var(--error); }
 .opt { font-weight: 400; color: var(--muted); font-size: 13px; }
-.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea {
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field input[type="date"], .field select, .field textarea {
   width: 100%;
   min-height: 50px;
   padding: 12px 14px;
@@ -1355,6 +1355,7 @@ address { font-style: normal; }
   padding-right: 38px;
 }
 .field textarea { min-height: 130px; resize: vertical; }
+.field input[type="date"] { appearance: auto; -webkit-appearance: auto; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy);
 }
@@ -1366,6 +1367,30 @@ address { font-style: normal; }
 .field-check label { margin: 0; font-weight: 500; font-size: 14.5px; line-height: 1.5; }
 .field-check label a { text-decoration: underline; }
 .field-check .field-error { grid-column: 2; }
+
+.meeting-fieldset { border: 0; margin: 0; min-width: 0; background: #F6F5F0; padding: 20px; border-left: 3px solid var(--navy); }
+.meeting-legend { display: block; width: 100%; font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 14px; padding: 0; }
+.meeting-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mode-option { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid #8B97A3; background: #FFFFFF; cursor: pointer; border-radius: 2px; transition: border-color 0.2s ease, background-color 0.2s ease; min-height: 44px; }
+.mode-option:hover { border-color: var(--navy); }
+.mode-option input[type="radio"] { margin: 2px 0 0; width: 18px; height: 18px; accent-color: var(--navy); flex-shrink: 0; }
+.mode-option:has(input:checked) { border-color: var(--navy); background: #ECEAE2; outline: 1px solid var(--navy); }
+.mode-option:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 3px; }
+.mode-text { display: flex; flex-direction: column; gap: 3px; }
+.mode-title { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.mode-desc { font-size: 12.5px; color: var(--body); line-height: 1.45; font-weight: 400; }
+.meeting-hint { margin-top: 14px; font-size: 13px; }
+.alt-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.alt-slot-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--navy); }
+.alt-inputs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.alt-subfield label { font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+.alt-note-field { margin-top: 14px; clear: both; }
+.result-summary { margin: -4px 0 22px; padding: 14px 18px; background: #FFFFFF; border: 1px solid rgba(7, 27, 46, 0.14); font-size: 14.5px; line-height: 1.6; color: var(--navy); list-style: none; }
+.result-summary li + li { margin-top: 4px; }
+@media (max-width: 640px) {
+  .meeting-fieldset { padding: 16px 14px; }
+  .meeting-modes, .alt-slots { grid-template-columns: 1fr; }
+}
 
 .form-submit-row { margin-top: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .form-channel-note { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0; }

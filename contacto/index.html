@@ -198,10 +198,67 @@
         <p class="field-error" id="err-correo" hidden></p>
       </div>
       <div class="field field-half">
-        <label for="f-telefono">Teléfono <span class="opt">(opcional)</span></label>
+        <label for="f-telefono">Teléfono <span class="opt" id="opt-telefono">(opcional)</span></label>
         <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" inputmode="tel" maxlength="25" aria-describedby="err-telefono">
         <p class="field-error" id="err-telefono" hidden></p>
       </div>
+      <fieldset class="field field-full meeting-fieldset" aria-describedby="hint-reunion">
+        <legend class="meeting-legend">Preferencia de reunión con el despacho</legend>
+        <div class="meeting-modes">
+          <label class="mode-option" for="mod-meet">
+            <input type="radio" id="mod-meet" name="modalidad" value="meet" checked>
+            <span class="mode-text"><span class="mode-title">Por videollamada (Google Meet)</span><span class="mode-desc">Al confirmar su cita le enviamos el enlace de Meet a su correo.</span></span>
+          </label>
+          <label class="mode-option" for="mod-presencial">
+            <input type="radio" id="mod-presencial" name="modalidad" value="presencial">
+            <span class="mode-text"><span class="mode-title">Presencial en oficinas</span><span class="mode-desc">En Calle 12 de Diciembre 617, Col. Chapalita, Zapopan.</span></span>
+          </label>
+        </div>
+        <p class="field-hint meeting-hint" id="hint-reunion">Usted propone alternativas de fecha y horario, y alguien de JOCC le confirma la cita definitiva por correo (con enlace de Google Meet si eligió videollamada) o por WhatsApp. La cita no se agenda de forma automática.</p>
+        <div class="alt-slots">
+          <div class="alt-slot">
+            <p class="alt-slot-title">Alternativa 1 <span class="opt">(fecha propuesta)</span></p>
+            <div class="alt-inputs">
+              <div class="alt-subfield">
+                <label for="f-fecha-1">Fecha</label>
+                <input type="date" id="f-fecha-1" name="fecha1" aria-describedby="err-fecha1">
+                <p class="field-error" id="err-fecha1" hidden></p>
+              </div>
+              <div class="alt-subfield">
+                <label for="f-franja-1">Franja horaria</label>
+                <select id="f-franja-1" name="franja1">
+                  <option value="manana">Mañana (9:00 a 12:00 h)</option>
+                  <option value="mediodia">Mediodía (12:00 a 15:00 h)</option>
+                  <option value="tarde">Tarde (15:00 a 18:00 h)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="alt-slot">
+            <p class="alt-slot-title">Alternativa 2 <span class="opt">(segunda opción, opcional)</span></p>
+            <div class="alt-inputs">
+              <div class="alt-subfield">
+                <label for="f-fecha-2">Fecha</label>
+                <input type="date" id="f-fecha-2" name="fecha2" aria-describedby="err-fecha2">
+                <p class="field-error" id="err-fecha2" hidden></p>
+              </div>
+              <div class="alt-subfield">
+                <label for="f-franja-2">Franja horaria</label>
+                <select id="f-franja-2" name="franja2">
+                  <option value="indistinta">Cualquier franja</option>
+                  <option value="manana">Mañana (9:00 a 12:00 h)</option>
+                  <option value="mediodia">Mediodía (12:00 a 15:00 h)</option>
+                  <option value="tarde">Tarde (15:00 a 18:00 h)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alt-note-field">
+          <label for="f-disponibilidad">Nota de disponibilidad <span class="opt">(opcional)</span></label>
+          <input type="text" id="f-disponibilidad" name="disponibilidad" maxlength="160" placeholder="Ej. Puedo entre semana a partir de las 11:00 h; los viernes no">
+        </div>
+      </fieldset>
       <div class="field field-full">
         <label for="f-mensaje">Mensaje breve <span class="req" aria-hidden="true">*</span></label>
         <textarea id="f-mensaje" name="mensaje" rows="4" required aria-required="true" minlength="15" maxlength="1200" aria-describedby="hint-mensaje err-mensaje"></textarea>

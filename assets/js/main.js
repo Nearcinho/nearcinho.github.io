@@ -292,13 +292,44 @@ formStarted = true;
 track('form_start');
 }
 });
+var nowLocal = new Date();
+var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+var todayIso = nowLocal.getFullYear() + '-' + pad2(nowLocal.getMonth() + 1) + '-' + pad2(nowLocal.getDate());
+var date1Input = document.getElementById('f-fecha-1');
+var date2Input = document.getElementById('f-fecha-2');
+if (date1Input) date1Input.setAttribute('min', todayIso);
+if (date2Input) date2Input.setAttribute('min', todayIso);
+var getModalidad = function () {
+var checked = form.querySelector('input[name="modalidad"]:checked');
+return checked ? checked.value : 'meet';
+};
+var modalidadRadios = form.querySelectorAll('input[name="modalidad"]');
+for (var mr = 0; mr < modalidadRadios.length; mr++) {
+modalidadRadios[mr].addEventListener('change', function () {
+track('meeting_mode_select', { modality: getModalidad() });
+});
+}
 var fields = {
 nombre: { el: document.getElementById('f-nombre'), err: document.getElementById('err-nombre'), label: 'Nombre completo' },
 area: { el: document.getElementById('f-area'), err: document.getElementById('err-area'), label: 'Área de interés' },
 correo: { el: document.getElementById('f-correo'), err: document.getElementById('err-correo'), label: 'Correo electrónico' },
 telefono: { el: document.getElementById('f-telefono'), err: document.getElementById('err-telefono'), label: 'Teléfono' },
+fecha1: { el: document.getElementById('f-fecha-1'), err: document.getElementById('err-fecha1'), label: 'Fecha de alternativa 1' },
+fecha2: { el: document.getElementById('f-fecha-2'), err: document.getElementById('err-fecha2'), label: 'Fecha de alternativa 2' },
 mensaje: { el: document.getElementById('f-mensaje'), err: document.getElementById('err-mensaje'), label: 'Mensaje breve' },
 privacidad: { el: document.getElementById('f-privacidad'), err: document.getElementById('err-privacidad'), label: 'Aviso de privacidad' }
+};
+var validateDateValue = function (v) {
+if (!v) return '';
+var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+if (!m) return 'Elija una fecha válida.';
+var yy = parseInt(m[1], 10), mm = parseInt(m[2], 10), dd = parseInt(m[3], 10);
+var dt = new Date(yy, mm - 1, dd);
+if (dt.getFullYear() !== yy || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) return 'Elija una fecha válida.';
+if (v < todayIso) return 'Elija una fecha a partir de hoy.';
+var dow = dt.getDay();
+if (dow === 0 || dow === 6) return 'La oficina atiende de lunes a viernes; elija un día hábil para la cita.';
+return '';
 };
 var validateField = function (key) {
 var f = fields[key];
@@ -312,6 +343,7 @@ if (key === 'telefono' && v) {
 var digits = v.replace(/\D/g, '');
 if (digits.length < 8 || digits.length > 15) msg = 'Ingrese un teléfono válido de 8 a 15 dígitos o deje el campo vacío.';
 }
+if (key === 'fecha1' || key === 'fecha2') msg = validateDateValue(v);
 if (key === 'mensaje' && v.length < 15) msg = 'Escriba una breve descripción de al menos 15 caracteres.';
 if (key === 'privacidad' && !v) msg = 'Debe aceptar el Aviso de privacidad para continuar.';
 if (msg) {
@@ -326,7 +358,7 @@ f.err.hidden = true;
 return true;
 };
 Object.keys(fields).forEach(function (k) {
-var ev = fields[k].el.type === 'checkbox' || fields[k].el.tagName === 'SELECT' ? 'change' : 'blur';
+var ev = fields[k].el.type === 'checkbox' || fields[k].el.type === 'date' || fields[k].el.tagName === 'SELECT' ? 'change' : 'blur';
 fields[k].el.addEventListener(ev, function () {
 if (fields[k].el.getAttribute('aria-invalid') === 'true' || k === 'privacidad') validateField(k);
 });
@@ -366,7 +398,17 @@ btn.disabled = true;
 btn.setAttribute('aria-busy', 'true');
 btn.textContent = 'Preparando mensaje…';
 window.setTimeout(function () {
-var val = function (id) { return document.getElementById(id).value.trim(); };
+var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+var escHtml = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+var selectText = function (id) { var s = document.getElementById(id); return s && s.options[s.selectedIndex] ? s.options[s.selectedIndex].textContent : ''; };
+var formatDateEsMx = function (iso) {
+if (!iso) return '';
+var p = iso.split('-');
+var dt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+var dows = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+var months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+return dows[dt.getDay()] + ', ' + dt.getDate() + ' de ' + months[dt.getMonth()] + ' de ' + dt.getFullYear();
+};
 var areaSel = document.getElementById('f-area');
 var areaText = areaSel.options[areaSel.selectedIndex] ? areaSel.options[areaSel.selectedIndex].textContent : val('f-area');
 var nombre = val('f-nombre');
@@ -374,6 +416,20 @@ var empresa = val('f-empresa');
 var correo = val('f-correo');
 var telefono = val('f-telefono');
 var mensaje = val('f-mensaje');
+var modalidad = getModalidad();
+var modalidadText = modalidad === 'presencial' ? 'Presencial en oficinas de JOCC (Col. Chapalita, Zapopan, Jalisco)' : 'Videollamada (reunión en línea por Google Meet)';
+var fecha1 = val('f-fecha-1');
+var fecha2 = val('f-fecha-2');
+var shortFranja = function (id) {
+var mapF = { manana: 'Mañana (9:00–12:00)', mediodia: 'Mediodía (12:00–15:00)', tarde: 'Tarde (15:00–18:00)', indistinta: 'Cualquier franja' };
+var sel = document.getElementById(id);
+return sel && mapF[sel.value] ? mapF[sel.value] : selectText(id);
+};
+var alt1Text = fecha1 ? formatDateEsMx(fecha1) + ' — ' + shortFranja('f-franja-1') : 'Sin fecha fija propuesta (flexible)';
+var alt2Text = fecha2 ? formatDateEsMx(fecha2) + ' — ' + shortFranja('f-franja-2') : '';
+var alt1Full = fecha1 ? formatDateEsMx(fecha1) + ' — ' + selectText('f-franja-1') : 'Sin fecha fija propuesta (flexible)';
+var alt2Full = fecha2 ? formatDateEsMx(fecha2) + ' — ' + selectText('f-franja-2') : '';
+var disponibilidad = val('f-disponibilidad');
 var subject = 'Solicitud de consulta — ' + areaText + (empresa ? ' — ' + empresa : '');
 var bodyLines = [
 'Estimados abogados de JOCC:',
@@ -385,30 +441,44 @@ mensaje,
 'Empresa: ' + (empresa || 'No indicada'),
 'Área de interés: ' + areaText,
 'Correo: ' + correo,
-'Teléfono: ' + (telefono || 'No indicado')
+'Teléfono: ' + (telefono || 'No indicado'),
+'',
+'--- Preferencia de reunión (propuesta sujeta a confirmación de JOCC) ---',
+'Modalidad: ' + modalidadText,
+'Alternativa 1 propuesta: ' + alt1Full
 ];
+if (alt2Full) bodyLines.push('Alternativa 2 propuesta: ' + alt2Full);
+if (disponibilidad) bodyLines.push('Disponibilidad adicional: ' + disponibilidad);
+bodyLines.push('Solicito que un integrante de JOCC confirme conmigo la fecha y hora definitiva de la cita' + (modalidad === 'meet' ? ' y me envíe el enlace de Google Meet a este correo electrónico.' : '.'));
 var plainBody = bodyLines.join('\n');
 var mailHref = 'mailto:contacto@jocc.mx?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(plainBody);
-var waHref = 'https://wa.me/523315942743?text=' + encodeURIComponent(plainBody + '\n\nSolicito ponerse en contacto conmigo para agendar una consulta.');
+var waHref = 'https://wa.me/523315942743?text=' + encodeURIComponent(plainBody);
 btn.disabled = false;
 btn.removeAttribute('aria-busy');
 btn.innerHTML = originalHtml;
+var summaryHtml = '<ul class="result-summary">' +
+'<li><strong>Modalidad:</strong> ' + escHtml(modalidadText) + '</li>' +
+'<li><strong>Alternativa 1:</strong> ' + escHtml(alt1Text) + '</li>' +
+(alt2Text ? '<li><strong>Alternativa 2:</strong> ' + escHtml(alt2Text) + '</li>' : '') +
+(disponibilidad ? '<li><strong>Nota de disponibilidad:</strong> ' + escHtml(disponibilidad) + '</li>' : '') +
+'</ul>';
 var container = document.getElementById('form-result');
 container.innerHTML =
 '<div class="result-box">' +
 '<p class="result-kicker">Solicitud preparada · No se ha enviado automáticamente</p>' +
-'<h3 class="result-title">Su mensaje está listo, ' + nombre.replace(/[<>&"]/g, '') + '</h3>' +
-'<p class="result-text">Para que tenga control total de sus datos y sepa exactamente qué se envía, elija el canal por el que desea transmitirlo. Al pulsar un botón se abrirá su aplicación con el mensaje ya redactado:</p>' +
+'<h3 class="result-title">Su mensaje está listo, ' + escHtml(nombre) + '</h3>' +
+'<p class="result-text">Revise sus preferencias y elija el canal para enviarlas. Al recibir su mensaje, alguien del equipo de JOCC le confirmará la fecha y hora definitiva de la cita' + (modalidad === 'meet' ? ' y le enviará el enlace de Google Meet a su correo electrónico:' : ' por correo o por el teléfono de contacto que indicó:') + '</p>' +
+summaryHtml +
 '<div class="result-actions">' +
 '<a class="btn btn-navy" href="' + mailHref.replace(/"/g, '&quot;') + '" data-result-channel="email">Enviar por correo electrónico</a>' +
 '<a class="btn btn-outline-navy" href="' + waHref.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer" data-result-channel="whatsapp">Enviar por WhatsApp</a>' +
 '</div>' +
-'<p class="result-fallback">Si su equipo no abre aplicaciones de correo, escriba directamente a <a href="mailto:contacto@jocc.mx">contacto@jocc.mx</a> con el asunto «' + subject.replace(/[<>&"]/g, '') + '».</p>' +
+'<p class="result-fallback">Si su equipo no abre aplicaciones de correo, escriba directamente a <a href="mailto:contacto@jocc.mx">contacto@jocc.mx</a> con el asunto «' + escHtml(subject) + '».</p>' +
 '<button type="button" class="link-underline result-edit-btn" data-edit-form>Editar mi mensaje</button>' +
 '</div>';
 container.hidden = false;
 container.focus();
-track('form_prepared', { content_category: areaSelect.value });
+track('form_prepared', { content_category: areaSelect.value, modality: modalidad });
 container.querySelectorAll('[data-result-channel]').forEach(function (a) {
 a.addEventListener('click', function () {
 track('click_' + a.getAttribute('data-result-channel'), { content_category: areaSelect.value, source: 'form' });
