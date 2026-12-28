@@ -1208,9 +1208,10 @@ address { font-style: normal; }
 .related-article-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
 
 /* Catálogo áreas */
-.catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 80px; }
-.area-catalog-item.is-offset { transform: translateY(48px); }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 80px; align-items: start; }
+.area-catalog-item { transform: none; }
 .area-catalog-img { display: block; }
+.area-catalog-body { padding-top: 26px; }
 .catalog-top { display: flex; align-items: center; gap: 16px; margin: 26px 0 16px; }
 .catalog-rule { flex: 1; height: 1px; background: rgba(7, 27, 46, 0.18); }
 .area-catalog-title { font-size: clamp(1.65rem, 1.4rem + 1vw, 2.2rem); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
