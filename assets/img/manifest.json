@@ -17,16 +17,6 @@
       1120
     ]
   },
-  "area-inmobiliario": {
-    "widths": [
-      480,
-      640,
-      768,
-      960,
-      1280,
-      1600
-    ]
-  },
   "area-laboral": {
     "widths": [
       480,
@@ -34,16 +24,6 @@
       768,
       960,
       1280
-    ]
-  },
-  "area-litigio": {
-    "widths": [
-      480,
-      640,
-      768,
-      960,
-      1280,
-      1600
     ]
   },
   "area-nomina": {
@@ -55,49 +35,46 @@
       1120
     ]
   },
-  "art-auditoria": {
-    "widths": [
-      480,
-      640,
-      768,
-      960,
-      1280,
-      1600
-    ]
-  },
-  "art-cobranza": {
-    "widths": [
-      480,
-      640,
-      768,
-      960,
-      1280,
-      1600
-    ]
-  },
-  "art-obligaciones": {
-    "widths": [
-      480,
-      640,
-      768,
-      960,
-      1280,
-      1600
-    ]
-  },
-  "guadalajara": {
-    "widths": [
-      480,
-      640,
-      768,
-      960,
-      1280
-    ]
-  },
   "la-firma-patio": {
     "widths": [
       640,
       960,
+      1280
+    ]
+  },
+  "sala-audiencias": {
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "escritura-llaves": {
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "expediente-cobranza": {
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "recibos-nomina": {
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "revision-laboral": {
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "asesoria-industrial": {
+    "widths": [
+      640,
       1280
     ]
   }
