@@ -1,0 +1,10 @@
+# JOCC Abogados — robots.txt
+User-agent: *
+Allow: /
+Disallow: /_build/
+Disallow: /_archive/
+Disallow: /_research/
+Disallow: /_original_backup/
+Disallow: /_verificacion/
+
+Sitemap: https://jocc.mx/sitemap.xml

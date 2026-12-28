@@ -1,0 +1,17 @@
+{
+  "name": "JOCC Abogados — Corporativo Integral JOCC S.C.",
+  "short_name": "JOCC Abogados",
+  "description": "Abogados corporativos en Guadalajara y Zapopan. Prevenir controversias antes que solucionarlas.",
+  "start_url": "/",
+  "lang": "es-MX",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#071B2E",
+  "icons": [
+    {
+      "src": "/assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

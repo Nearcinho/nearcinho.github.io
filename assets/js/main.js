@@ -1,0 +1,395 @@
+(function () {
+'use strict';
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var header = document.querySelector('.site-header');
+window.dataLayer = window.dataLayer || [];
+function track(name, extra) {
+try {
+var payload = { event: 'jocc_' + name };
+if (extra) {
+for (var k in extra) {
+if (Object.prototype.hasOwnProperty.call(extra, k)) payload[k] = extra[k];
+}
+}
+window.dataLayer.push(payload);
+} catch (e) {  }
+}
+if (header) {
+var ticking = false;
+var updateHeader = function () {
+header.setAttribute('data-scrolled', window.scrollY > 24 ? 'true' : 'false');
+ticking = false;
+};
+updateHeader();
+window.addEventListener('scroll', function () {
+if (!ticking) {
+ticking = true;
+window.requestAnimationFrame(updateHeader);
+}
+}, { passive: true });
+}
+var subItem = document.querySelector('.nav-item-sub');
+var subBtn = document.querySelector('.sub-toggle');
+if (subItem && subBtn) {
+var pinnedByClick = false;
+var hovering = false;
+var suppressHover = false;
+var renderSub = function (focusBtn) {
+var open = pinnedByClick || (hovering && !suppressHover);
+subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+subItem.classList.toggle('is-open', open);
+if (focusBtn) subBtn.focus();
+};
+var closeSubAll = function (focusBtn) {
+pinnedByClick = false;
+hovering = false;
+suppressHover = true;
+renderSub(focusBtn);
+};
+subBtn.addEventListener('click', function (e) {
+e.preventDefault();
+suppressHover = false;
+pinnedByClick = !pinnedByClick;
+renderSub(false);
+});
+subItem.addEventListener('mousemove', function () {
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !hovering) {
+hovering = true;
+renderSub(false);
+}
+});
+subItem.addEventListener('mouseleave', function () {
+hovering = false;
+suppressHover = false;
+if (!subItem.contains(document.activeElement)) pinnedByClick = false;
+renderSub(false);
+});
+subItem.addEventListener('focusin', function (e) {
+if (e.target.closest('.nav-dropdown')) {
+pinnedByClick = true;
+renderSub(false);
+}
+});
+subItem.addEventListener('focusout', function (e) {
+if (!subItem.contains(e.relatedTarget) && !pinnedByClick) closeSubAll(false);
+});
+document.addEventListener('click', function (e) {
+if (!subItem.contains(e.target)) {
+pinnedByClick = false;
+hovering = false;
+renderSub(false);
+}
+});
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && (pinnedByClick || subItem.classList.contains('is-open'))) {
+closeSubAll(true);
+}
+});
+}
+var mobileMenu = document.getElementById('mobile-menu');
+if (mobileMenu) {
+var closeBtn = mobileMenu.querySelector('.menu-close');
+var summaryBtn = mobileMenu.querySelector('.menu-summary');
+var panel = mobileMenu.querySelector('.mobile-panel');
+var pageMain = document.querySelector('main');
+var pageFooter = document.querySelector('footer');
+var setModalState = function (open) {
+document.body.classList.toggle('menu-is-open', open);
+if ('inert' in HTMLElement.prototype) {
+if (pageMain) pageMain.inert = open;
+if (pageFooter) pageFooter.inert = open;
+}
+};
+mobileMenu.addEventListener('toggle', function () {
+var isOpen = mobileMenu.open;
+setModalState(isOpen);
+if (isOpen) {
+track('menu_open');
+if (closeBtn) closeBtn.focus();
+}
+});
+if (closeBtn) {
+closeBtn.addEventListener('click', function () {
+mobileMenu.open = false;
+setModalState(false);
+if (summaryBtn) summaryBtn.focus();
+});
+}
+mobileMenu.querySelectorAll('a').forEach(function (a) {
+a.addEventListener('click', function () {
+mobileMenu.open = false;
+setModalState(false);
+});
+});
+document.addEventListener('keydown', function (e) {
+if (!mobileMenu.open) return;
+if (e.key === 'Escape') {
+e.preventDefault();
+mobileMenu.open = false;
+setModalState(false);
+if (summaryBtn) summaryBtn.focus();
+return;
+}
+if (e.key === 'Tab' && panel) {
+var focusables = panel.querySelectorAll('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])');
+var visible = [];
+for (var i = 0; i < focusables.length; i++) {
+var el = focusables[i];
+if (el.offsetParent !== null) visible.push(el);
+}
+if (!visible.length) return;
+var first = visible[0];
+var last = visible[visible.length - 1];
+if (e.shiftKey && document.activeElement === first) {
+e.preventDefault();
+last.focus();
+} else if (!e.shiftKey && document.activeElement === last) {
+e.preventDefault();
+first.focus();
+}
+}
+});
+window.addEventListener('resize', function () {
+if (window.innerWidth >= 1024 && mobileMenu.open) {
+mobileMenu.open = false;
+setModalState(false);
+}
+});
+}
+var practiceList = document.querySelector('[data-practice-list]');
+if (practiceList) {
+var triggers = Array.prototype.slice.call(practiceList.querySelectorAll('[data-practice-trigger]'));
+var items = Array.prototype.slice.call(practiceList.querySelectorAll('[data-practice-item]'));
+var slides = Array.prototype.slice.call(document.querySelectorAll('[data-practice-slide]'));
+var caption = document.querySelector('[data-practice-caption-text]');
+var current = 0;
+var activate = function (idx) {
+if (idx === current && items[idx].classList.contains('is-active')) return;
+current = idx;
+items.forEach(function (it, i) { it.classList.toggle('is-active', i === idx); });
+slides.forEach(function (sl, i) { sl.classList.toggle('is-active', i === idx); });
+if (caption) {
+var t = triggers[idx];
+caption.textContent = t.getAttribute('data-label');
+}
+};
+triggers.forEach(function (tr, idx) {
+tr.addEventListener('mouseenter', function () {
+if (window.matchMedia('(hover: hover)').matches) activate(idx);
+});
+tr.addEventListener('focus', function () { activate(idx); });
+tr.addEventListener('keydown', function (e) {
+if (e.key === 'ArrowDown') {
+e.preventDefault();
+triggers[(idx + 1) % triggers.length].focus();
+} else if (e.key === 'ArrowUp') {
+e.preventDefault();
+triggers[(idx - 1 + triggers.length) % triggers.length].focus();
+}
+});
+});
+}
+if (!reducedMotion && 'IntersectionObserver' in window) {
+var revealEls = document.querySelectorAll('[data-reveal]');
+var candidates = [];
+revealEls.forEach(function (el) {
+var rect = el.getBoundingClientRect();
+if (rect.top > window.innerHeight * 0.88) {
+el.classList.add('reveal-ready');
+candidates.push(el);
+}
+});
+if (candidates.length) {
+var io = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+entry.target.classList.add('is-visible');
+io.unobserve(entry.target);
+}
+});
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+candidates.forEach(function (el) { io.observe(el); });
+}
+}
+document.querySelectorAll('a[data-track]').forEach(function (a) {
+a.addEventListener('click', function () {
+var t = a.getAttribute('data-track');
+var extra = a.getAttribute('data-area') ? { content_category: a.getAttribute('data-area') } : undefined;
+track(t, extra);
+});
+});
+var mapBtn = document.querySelector('[data-load-map]');
+if (mapBtn) {
+mapBtn.addEventListener('click', function () {
+var facade = document.querySelector('[data-map-facade]');
+var src = mapBtn.getAttribute('data-map-src');
+if (!facade || !src) return;
+facade.innerHTML = '';
+var iframe = document.createElement('iframe');
+iframe.src = src;
+iframe.loading = 'lazy';
+iframe.referrerPolicy = 'no-referrer-when-downgrade';
+iframe.title = 'Mapa de Google con la ubicación de JOCC Abogados en Calle 12 de Diciembre 617, Zapopan';
+iframe.className = 'contact-iframe';
+iframe.setAttribute('allowfullscreen', '');
+facade.appendChild(iframe);
+facade.classList.add('is-loaded');
+track('map_load');
+});
+}
+document.querySelectorAll('[data-year]').forEach(function (el) {
+el.textContent = String(new Date().getFullYear());
+});
+var form = document.querySelector('[data-contact-form]');
+if (form) {
+try {
+var params = new URLSearchParams(window.location.search);
+var areaParam = params.get('area');
+var areaSelect = document.getElementById('f-area');
+if (areaParam && areaSelect) {
+var opt = areaSelect.querySelector('option[value="' + areaParam.replace(/"/g, '') + '"]');
+if (opt) areaSelect.value = areaParam;
+}
+} catch (e) {  }
+var formStarted = false;
+form.addEventListener('focusin', function () {
+if (!formStarted) {
+formStarted = true;
+track('form_start');
+}
+});
+var fields = {
+nombre: { el: document.getElementById('f-nombre'), err: document.getElementById('err-nombre'), label: 'Nombre completo' },
+area: { el: document.getElementById('f-area'), err: document.getElementById('err-area'), label: 'Área de interés' },
+correo: { el: document.getElementById('f-correo'), err: document.getElementById('err-correo'), label: 'Correo electrónico' },
+telefono: { el: document.getElementById('f-telefono'), err: document.getElementById('err-telefono'), label: 'Teléfono' },
+mensaje: { el: document.getElementById('f-mensaje'), err: document.getElementById('err-mensaje'), label: 'Mensaje breve' },
+privacidad: { el: document.getElementById('f-privacidad'), err: document.getElementById('err-privacidad'), label: 'Aviso de privacidad' }
+};
+var validateField = function (key) {
+var f = fields[key];
+if (!f || !f.el) return true;
+var v = f.el.type === 'checkbox' ? f.el.checked : f.el.value.trim();
+var msg = '';
+if (key === 'nombre' && v.length < 2) msg = 'Indique su nombre completo.';
+if (key === 'area' && !v) msg = 'Seleccione el área de interés de su consulta.';
+if (key === 'correo' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Ingrese un correo electrónico válido.';
+if (key === 'telefono' && v) {
+var digits = v.replace(/\D/g, '');
+if (digits.length < 8 || digits.length > 15) msg = 'Ingrese un teléfono válido de 8 a 15 dígitos o deje el campo vacío.';
+}
+if (key === 'mensaje' && v.length < 15) msg = 'Escriba una breve descripción de al menos 15 caracteres.';
+if (key === 'privacidad' && !v) msg = 'Debe aceptar el Aviso de privacidad para continuar.';
+if (msg) {
+f.el.setAttribute('aria-invalid', 'true');
+f.err.textContent = msg;
+f.err.hidden = false;
+return false;
+}
+f.el.removeAttribute('aria-invalid');
+f.err.textContent = '';
+f.err.hidden = true;
+return true;
+};
+Object.keys(fields).forEach(function (k) {
+var ev = fields[k].el.type === 'checkbox' || fields[k].el.tagName === 'SELECT' ? 'change' : 'blur';
+fields[k].el.addEventListener(ev, function () {
+if (fields[k].el.getAttribute('aria-invalid') === 'true' || k === 'privacidad') validateField(k);
+});
+fields[k].el.addEventListener('input', function () {
+if (fields[k].el.getAttribute('aria-invalid') === 'true') validateField(k);
+});
+});
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+var invalidKeys = [];
+Object.keys(fields).forEach(function (k) {
+if (!validateField(k)) invalidKeys.push(k);
+});
+var summary = document.getElementById('form-error-summary');
+var result = document.getElementById('form-result');
+if (result) result.hidden = true;
+if (invalidKeys.length) {
+var linksHtml = invalidKeys.map(function (k) {
+return '<li><a href="#' + fields[k].el.id + '" class="summary-error-link" data-focus-id="' + fields[k].el.id + '">' + fields[k].label + '</a>: ' + fields[k].err.textContent + '</li>';
+}).join('');
+summary.innerHTML = '<strong>Revise los siguientes campos antes de continuar:</strong><ul>' + linksHtml + '</ul>';
+summary.hidden = false;
+summary.querySelectorAll('.summary-error-link').forEach(function (a) {
+a.addEventListener('click', function (ev) {
+ev.preventDefault();
+var target = document.getElementById(a.getAttribute('data-focus-id'));
+if (target) target.focus();
+});
+});
+summary.focus();
+return;
+}
+summary.hidden = true;
+var btn = form.querySelector('[data-submit-btn]');
+var originalHtml = btn.innerHTML;
+btn.disabled = true;
+btn.setAttribute('aria-busy', 'true');
+btn.textContent = 'Preparando mensaje…';
+window.setTimeout(function () {
+var val = function (id) { return document.getElementById(id).value.trim(); };
+var areaSel = document.getElementById('f-area');
+var areaText = areaSel.options[areaSel.selectedIndex] ? areaSel.options[areaSel.selectedIndex].textContent : val('f-area');
+var nombre = val('f-nombre');
+var empresa = val('f-empresa');
+var correo = val('f-correo');
+var telefono = val('f-telefono');
+var mensaje = val('f-mensaje');
+var subject = 'Solicitud de consulta — ' + areaText + (empresa ? ' — ' + empresa : '');
+var bodyLines = [
+'Estimados abogados de JOCC:',
+'',
+mensaje,
+'',
+'--- Datos de contacto ---',
+'Nombre: ' + nombre,
+'Empresa: ' + (empresa || 'No indicada'),
+'Área de interés: ' + areaText,
+'Correo: ' + correo,
+'Teléfono: ' + (telefono || 'No indicado')
+];
+var plainBody = bodyLines.join('\n');
+var mailHref = 'mailto:contacto@jocc.mx?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(plainBody);
+var waHref = 'https://wa.me/523315942743?text=' + encodeURIComponent(plainBody + '\n\nSolicito ponerse en contacto conmigo para agendar una consulta.');
+btn.disabled = false;
+btn.removeAttribute('aria-busy');
+btn.innerHTML = originalHtml;
+var container = document.getElementById('form-result');
+container.innerHTML =
+'<div class="result-box">' +
+'<p class="result-kicker">Solicitud preparada · No se ha enviado automáticamente</p>' +
+'<h3 class="result-title">Su mensaje está listo, ' + nombre.replace(/[<>&"]/g, '') + '</h3>' +
+'<p class="result-text">Para que tenga control total de sus datos y sepa exactamente qué se envía, elija el canal por el que desea transmitirlo. Al pulsar un botón se abrirá su aplicación con el mensaje ya redactado:</p>' +
+'<div class="result-actions">' +
+'<a class="btn btn-navy" href="' + mailHref.replace(/"/g, '&quot;') + '" data-result-channel="email">Enviar por correo electrónico</a>' +
+'<a class="btn btn-outline-navy" href="' + waHref.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer" data-result-channel="whatsapp">Enviar por WhatsApp</a>' +
+'</div>' +
+'<p class="result-fallback">Si su equipo no abre aplicaciones de correo, escriba directamente a <a href="mailto:contacto@jocc.mx">contacto@jocc.mx</a> con el asunto «' + subject.replace(/[<>&"]/g, '') + '».</p>' +
+'<button type="button" class="link-underline result-edit-btn" data-edit-form>Editar mi mensaje</button>' +
+'</div>';
+container.hidden = false;
+container.focus();
+track('form_prepared', { content_category: areaSelect.value });
+container.querySelectorAll('[data-result-channel]').forEach(function (a) {
+a.addEventListener('click', function () {
+track('consulta_sent_channel', { content_category: areaSelect.value });
+});
+});
+container.querySelector('[data-edit-form]').addEventListener('click', function () {
+container.hidden = true;
+document.getElementById('f-mensaje').focus();
+});
+if (!reducedMotion) {
+container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+} else {
+container.scrollIntoView();
+}
+}, 320);
+});
+}
+})();
