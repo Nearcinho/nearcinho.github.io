@@ -678,7 +678,7 @@ address { font-style: normal; }
 .h1-hero {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(40px, 4vw, 68px);
+  font-size: clamp(50px, 4.65vw, 76px);
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--ivory);
@@ -702,6 +702,7 @@ address { font-style: normal; }
   max-width: 58ch;
   margin: 0 0 24px;
 }
+.hero-home .hero-actions .btn { font-size: 16px; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 30px; }
 .hero-cta-secondary {
   display: inline-flex;
@@ -1642,7 +1643,7 @@ address { font-style: normal; }
 
 @media (max-width: 767px) {
   .hero-home {
-    min-height: 0;
+    min-height: min(74svh, 720px);
     padding-top: calc(var(--header-h) + 44px);
     padding-bottom: 52px;
   }
@@ -1685,7 +1686,10 @@ address { font-style: normal; }
 .director-portrait picture{display:block;width:100%}
 .director-portrait img{display:block;width:100%;height:auto;aspect-ratio:auto}
 .hero-home .h1-hero{margin-bottom:22px}
-.hero-home .hero-lead{max-width:51ch}
+.hero-home .hero-lead { max-width: 46ch; text-wrap: pretty; }
+@media (max-width: 767px) {
+  .hero-home .hero-lead { max-width: 38ch; }
+}
 .footer-wordmark-shape{background-color:#22445f}
 .footer-contact-links a{font-size:16px}
 .footer-contact-links a[data-track="click_whatsapp"]{color:var(--gold-light);font-weight:700}
