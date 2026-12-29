@@ -1148,21 +1148,21 @@ address { font-style: normal; }
 .docs-head-compact .eyebrow { margin-bottom: 10px; }
 .docs-head-compact .h2 { margin-bottom: 0; }
 .docs-head-note { max-width: 360px; margin: 0 0 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-.docs-panel { display: grid; grid-template-columns: 1.32fr 0.94fr 1.2fr; background: transparent; border: 0; border-top: 2px solid #01567E; border-bottom: 1px solid rgba(7, 27, 46, 0.18); }
+.docs-panel { display: grid; grid-template-columns: 1.32fr 0.94fr 1.2fr; background: transparent; border: 0; border-top: 1px solid rgba(7, 27, 46, 0.2); border-bottom: 1px solid rgba(7, 27, 46, 0.16); }
 .docs-col + .docs-col { border-left: 1px solid rgba(7, 27, 46, 0.11); }
-.docs-col-head { min-height: 0; background: transparent; padding: 16px 24px 14px; border-bottom: 1px solid rgba(7, 27, 46, 0.14); display: flex; align-items: center; }
+.docs-col-head { min-height: 0; background: transparent; padding: 16px 24px 12px; border-bottom: 1px solid rgba(7, 27, 46, 0.14); display: flex; align-items: center; }
 .docs-col:first-child .docs-col-head { padding-left: 0; }
-.docs-col-head h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.2rem; line-height: 1.25; color: #01567E; margin: 0; }
+.docs-col-head h3 { font-family: var(--font-sans); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.4; color: var(--bronze); margin: 0; }
 .docs-compact-list { list-style: none; margin: 0; padding: 12px 24px 20px; }
 .docs-col:first-child .docs-compact-list { padding-left: 0; }
 .docs-compact-list li { position: relative; padding: 6px 0 6px 15px; font-size: 14px; line-height: 1.42; color: var(--body); border-bottom: 1px solid rgba(7, 27, 46, 0.08); }
 .docs-compact-list li:last-child { border-bottom: 0; }
 .docs-compact-list li::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 1.5px; background: var(--gold); }
-.svc-list-panel { margin-top: 44px; background: transparent; border: 0; border-top: 2px solid #01567E; border-bottom: 1px solid rgba(7, 27, 46, 0.18); }
-.svc-list-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 0; background: transparent; border-bottom: 1px solid rgba(7, 27, 46, 0.14); }
-.svc-list-head h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; line-height: 1.25; color: #01567E; margin: 0 0 4px; }
+.svc-list-panel { margin-top: 44px; background: transparent; border: 0; border-top: 1px solid rgba(7, 27, 46, 0.2); border-bottom: 1px solid rgba(7, 27, 46, 0.16); }
+.svc-list-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 0; background: transparent; border-bottom: 1px solid rgba(7, 27, 46, 0.14); }
+.svc-list-head h3 { font-family: var(--font-serif); font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem); font-weight: 400; line-height: 1.18; color: var(--navy); margin: 0 0 6px; }
 .svc-list-head p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
-.svc-list-badge { flex-shrink: 0; font-size: 12px; font-weight: 600; color: #01567E; background: transparent; border: 1px solid rgba(1, 86, 126, 0.35); padding: 5px 11px; white-space: nowrap; }
+.svc-list-badge { flex-shrink: 0; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bronze); background: transparent; border: 1px solid rgba(122, 99, 56, 0.35); padding: 5px 10px; white-space: nowrap; }
 .svc-list-body { display: grid; grid-template-columns: 1fr 1fr; }
 .svc-list-col { list-style: none; margin: 0; padding: 14px 26px 20px 0; }
 .svc-list-col + .svc-list-col { border-left: 1px solid rgba(7, 27, 46, 0.11); padding-left: 26px; }
@@ -1178,8 +1178,7 @@ address { font-style: normal; }
   .docs-section-compact { padding-top: 52px; padding-bottom: 56px; }
 }
 @media (max-width: 720px) {
-  .svc-list-head { padding: 16px 0; gap: 14px; align-items: flex-start; }
-  .svc-list-head h3 { font-size: 1.15rem; }
+  .svc-list-head { padding: 16px 0; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
   .svc-list-body { grid-template-columns: 1fr; }
   .svc-list-col, .svc-list-col + .svc-list-col { padding: 12px 0 0; }
   .svc-list-col:last-child { padding-bottom: 20px; }
