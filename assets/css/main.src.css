@@ -1453,8 +1453,14 @@ address { font-style: normal; }
 .notfound-links { display: flex; align-items: center; flex-wrap: wrap; gap: 24px 36px; }
 
 /* Revelados progresivos (solo activados por JS por debajo del primer pliegue) */
-.reveal-ready { opacity: 0; transform: translateY(10px); transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out); }
-.reveal-ready.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-ready { opacity: 0; }
+.reveal-ready.is-visible { opacity: 1; animation: sectionEntry 950ms cubic-bezier(.22,.62,.28,1) backwards; }
+@keyframes sectionEntry {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal-ready:focus-within { opacity: 1; animation: none; }
+@media print { .reveal-ready { opacity: 1; animation: none; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
@@ -1721,8 +1727,13 @@ address { font-style: normal; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .director-portrait.reveal-ready { clip-path: inset(0 0 18%); transform: none; transition: clip-path 800ms var(--ease-out), opacity 550ms ease; }
-  .director-portrait.is-visible { clip-path: inset(0); }
+  .director-portrait.reveal-ready.is-visible, .sectors-photo.reveal-ready.is-visible {
+    animation: photoEntry 1100ms cubic-bezier(.22,.62,.28,1) backwards;
+  }
+  @keyframes photoEntry {
+    from { opacity: 0; clip-path: inset(0 0 20%); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
   @supports (animation-timeline: view()) {
     @media (min-width: 1024px) {
       .sectors-photo img { animation: sectorDepth linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }

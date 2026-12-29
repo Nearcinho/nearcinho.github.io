@@ -224,27 +224,36 @@ triggers[(idx - 1 + triggers.length) % triggers.length].focus();
 });
 }
 if (!reducedMotion && 'IntersectionObserver' in window) {
-var revealEls = document.querySelectorAll(document.querySelector('.home-main')
-? '.about-intro-grid, .method-steps, .director-portrait, .sectors-photo, .featured-post'
+var home = document.querySelector('.home-main');
+var revealEls = document.querySelectorAll(home
+? '.about-cell, .section-head, .practice-interactive, .band-header, .problems-ledger, .method-head, .method-steps, .director-portrait, .director-content, .sectors-copy, .sectors-photo, .featured-post, .secondary-post, .footer-cta'
 : '[data-reveal]');
-var candidates = [];
-revealEls.forEach(function (el) {
-var rect = el.getBoundingClientRect();
-if (rect.top > window.innerHeight * 0.88) {
-el.classList.add('reveal-ready');
-candidates.push(el);
-}
+var pending = Array.from(revealEls).filter(function (el) {
+return el.getBoundingClientRect().top > window.innerHeight * 0.88;
 });
-if (candidates.length) {
-var io = new IntersectionObserver(function (entries) {
+if (pending.length) {
+var io;
+function watchReveals() {
+if (io) io.disconnect();
+var inset = Math.round(window.innerHeight * 0.18);
+io = new IntersectionObserver(function (entries) {
 entries.forEach(function (entry) {
-if (entry.isIntersecting) {
-entry.target.classList.add('is-visible');
-io.unobserve(entry.target);
+if (!entry.isIntersecting) return;
+var el = entry.target;
+if (entry.boundingClientRect.top < window.innerHeight * 0.4) {
+el.classList.remove('reveal-ready');
 }
+el.classList.add('is-visible');
+io.unobserve(el);
 });
-}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-candidates.forEach(function (el) { io.observe(el); });
+}, { rootMargin: '0px 0px -' + inset + 'px 0px' });
+pending.forEach(function (el) {
+if (!el.classList.contains('is-visible')) io.observe(el);
+});
+}
+pending.forEach(function (el) { el.classList.add('reveal-ready'); });
+watchReveals();
+window.addEventListener('resize', watchReveals, { passive: true });
 }
 }
 document.querySelectorAll('a[data-track]').forEach(function (a) {
