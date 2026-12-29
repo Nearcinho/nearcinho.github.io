@@ -291,8 +291,6 @@ address { font-style: normal; }
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   text-align: center;
 }
-.btn .ico-arrow { transition: transform 0.28s var(--ease-out); flex-shrink: 0; }
-.btn:hover .ico-arrow { transform: translateX(4px); }
 .btn-lg { min-height: 56px; padding: 16px 32px; }
 .btn-compact { min-height: 44px; padding: 11px 20px; font-size: 14px; }
 .btn-block { width: 100%; }
@@ -1232,10 +1230,8 @@ address { font-style: normal; }
 .related-col-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; color: var(--bronze); margin-bottom: 20px; }
 .related-area-rows, .related-articles-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(7, 27, 46, 0.16); }
 .related-area-rows li, .related-articles-list li { border-bottom: 1px solid rgba(7, 27, 46, 0.14); }
-.related-area-link { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 4px; text-decoration: none; color: var(--navy); border-bottom: 0; }
+.related-area-link { display: block; padding: 20px 4px; text-decoration: none; color: var(--navy); border-bottom: 0; }
 .ra-title { font-family: var(--font-serif); font-size: 1.4rem; line-height: 1.25; flex: 1; }
-.ra-arrow { color: var(--navy); transition: transform 0.25s var(--ease-out); }
-.related-area-link:hover .ra-arrow { transform: translateX(5px); }
 .related-article-link { display: block; padding: 20px 4px; text-decoration: none; color: var(--navy); }
 .related-article-cat { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bronze); margin-bottom: 6px; }
 .related-article-title { display: block; font-family: var(--font-serif); font-size: 1.38rem; line-height: 1.28; margin-bottom: 8px; }
