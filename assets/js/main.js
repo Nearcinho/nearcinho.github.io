@@ -224,7 +224,9 @@ triggers[(idx - 1 + triggers.length) % triggers.length].focus();
 });
 }
 if (!reducedMotion && 'IntersectionObserver' in window) {
-var revealEls = document.querySelectorAll('[data-reveal]');
+var revealEls = document.querySelectorAll(document.querySelector('.home-main')
+? '.about-intro-grid, .method-steps, .director-portrait, .sectors-photo, .featured-post'
+: '[data-reveal]');
 var candidates = [];
 revealEls.forEach(function (el) {
 var rect = el.getBoundingClientRect();
