@@ -723,8 +723,6 @@ address { font-style: normal; }
 }
 .hero-cta-secondary:hover { background-size: 100% 1.5px; color: #FFFFFF; }
 .hero-cta-secondary:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
-.hero-cta-arrow { display: inline-block; transition: transform 0.28s var(--ease-out); }
-.hero-cta-secondary:hover .hero-cta-arrow { transform: translateX(5px); }
 .hero-microproof { margin: 16px 0 0; font-size: 12.5px; line-height: 1.4; color: #C5D0DC; max-width: none; letter-spacing: 0.01em; }
 
 @keyframes heroPhotoScale {
