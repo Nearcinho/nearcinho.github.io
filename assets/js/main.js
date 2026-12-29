@@ -169,6 +169,7 @@ details.className = 'practice-mobile';
 details.setAttribute('name', 'especialidades');
 var summary = document.createElement('summary');
 summary.textContent = link.dataset.label;
+summary.dataset.number = String(i + 1).padStart(2, '0');
 var panel = document.createElement('div');
 panel.className = 'practice-panel';
 var copy = document.createElement('p');
