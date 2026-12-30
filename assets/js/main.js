@@ -34,6 +34,13 @@ if (subItem && subBtn) {
 var pinnedByClick = false;
 var hovering = false;
 var suppressHover = false;
+var closeTimer = null;
+var cancelClose = function () {
+if (closeTimer) {
+window.clearTimeout(closeTimer);
+closeTimer = null;
+}
+};
 var renderSub = function (focusBtn) {
 var open = pinnedByClick || (hovering && !suppressHover);
 subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -41,32 +48,50 @@ subItem.classList.toggle('is-open', open);
 if (focusBtn) subBtn.focus();
 };
 var closeSubAll = function (focusBtn) {
+cancelClose();
 pinnedByClick = false;
 hovering = false;
 suppressHover = true;
 renderSub(focusBtn);
 };
+var applyLeave = function () {
+closeTimer = null;
+var panelEl = subItem.querySelector('.nav-dropdown');
+var focoEnPanel = panelEl && document.activeElement && panelEl.contains(document.activeElement);
+if (subItem.matches(':hover') || focoEnPanel) return;
+hovering = false;
+suppressHover = false;
+pinnedByClick = false;
+renderSub(false);
+};
 subBtn.addEventListener('click', function (e) {
 e.preventDefault();
+cancelClose();
 suppressHover = false;
 pinnedByClick = !pinnedByClick;
 renderSub(false);
 });
+subItem.addEventListener('mouseenter', function () {
+cancelClose();
+suppressHover = false;
+});
 subItem.addEventListener('mousemove', function () {
+cancelClose();
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !hovering) {
 hovering = true;
 renderSub(false);
 }
 });
 subItem.addEventListener('mouseleave', function () {
-hovering = false;
-suppressHover = false;
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches || !subItem.contains(document.activeElement)) {
-pinnedByClick = false;
+cancelClose();
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+closeTimer = window.setTimeout(applyLeave, 100);
+} else {
+applyLeave();
 }
-renderSub(false);
 });
 subItem.addEventListener('focusin', function (e) {
+cancelClose();
 if (e.target.closest('.nav-dropdown')) {
 pinnedByClick = true;
 renderSub(false);
