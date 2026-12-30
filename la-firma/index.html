@@ -33,7 +33,8 @@
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 
-
+<link rel="preload" as="image" href="/assets/img/la-firma-hero-wide-1440.avif" imagesrcset="/assets/img/la-firma-hero-wide-960.avif 960w, /assets/img/la-firma-hero-wide-1440.avif 1440w, /assets/img/la-firma-hero-wide-1920.avif 1920w" imagesizes="100vw" type="image/avif" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/la-firma-hero-mobile-700.avif" imagesrcset="/assets/img/la-firma-hero-mobile-560.avif 560w, /assets/img/la-firma-hero-mobile-700.avif 700w" imagesizes="100vw" type="image/avif" media="(max-width: 767px)" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/lexia/lexia.css">
 <script>document.documentElement.classList.add('js');</script>
@@ -118,22 +119,29 @@
 </header>
 <main id="contenido" class="main-content la-firma-page" tabindex="-1">
 
-<section class="inner-hero section-navy">
-  <div class="container inner-hero-grid">
-    <div class="inner-hero-text">
+<section class="inner-hero section-navy la-firma-hero-full" aria-labelledby="la-firma-title">
+  <div class="hero-bg-media" aria-hidden="true">
+    <picture class="hero-bg-picture">
+      <source media="(max-width: 767px)" type="image/avif" srcset="/assets/img/la-firma-hero-mobile-560.avif 560w, /assets/img/la-firma-hero-mobile-700.avif 700w" sizes="100vw">
+      <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/la-firma-hero-mobile-560.webp 560w, /assets/img/la-firma-hero-mobile-700.webp 700w" sizes="100vw">
+      <source type="image/avif" srcset="/assets/img/la-firma-hero-wide-960.avif 960w, /assets/img/la-firma-hero-wide-1440.avif 1440w, /assets/img/la-firma-hero-wide-1920.avif 1920w" sizes="100vw">
+      <source type="image/webp" srcset="/assets/img/la-firma-hero-wide-960.webp 960w, /assets/img/la-firma-hero-wide-1440.webp 1440w, /assets/img/la-firma-hero-wide-1920.webp 1920w" sizes="100vw">
+      <img src="/assets/img/la-firma-hero-wide.webp" width="1920" height="900" alt="" fetchpriority="high" loading="eager" decoding="sync">
+    </picture>
+    <div class="la-firma-hero-shade"></div>
+  </div>
+  <div class="container la-firma-hero-content">
+    <div class="inner-hero-text la-firma-hero-text">
       <nav class="breadcrumbs on-dark" aria-label="Migas de pan">
     <ol><li><a href="/">Inicio</a></li><li><span aria-current="page">La firma</span></li></ol>
   </nav>
-      <h1 class="h1-inner">La firma</h1>
+      <h1 class="h1-inner" id="la-firma-title">La firma</h1>
       <p class="inner-hero-lead">Un despacho mexicano de vocación empresarial que prefiere prevenir la controversia antes de tener que litigarla.</p>
       <div class="hero-actions">
         <a class="btn btn-gold btn-lg" href="/contacto/" data-track="cta_consulta_firma">Solicitar una consulta</a>
         <a class="link-underline on-dark" href="#direccion-juridica">Dirección y perfil profesional</a>
       </div>
     </div>
-    <figure class="inner-hero-media">
-      <div class="img-frame"><picture class="pic "><source type="image/avif" srcset="/assets/img/la-firma-patio-640.avif 640w, /assets/img/la-firma-patio-960.avif 960w, /assets/img/la-firma-patio-1280.avif 1280w" sizes="(max-width: 960px) 100vw, 40vw"><source type="image/webp" srcset="/assets/img/la-firma-patio-640.webp 640w, /assets/img/la-firma-patio-960.webp 960w, /assets/img/la-firma-patio-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 40vw"><img src="/assets/img/la-firma-patio-960.webp" width="960" height="720" alt="Estantería de madera con archivadores azul marino de ojales metálicos bajo luz natural cálida" loading="eager" decoding="sync" fetchpriority="high"></picture></div>
-    </figure>
   </div>
 </section>
 
