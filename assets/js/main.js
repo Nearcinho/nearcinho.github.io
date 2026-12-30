@@ -61,7 +61,9 @@ renderSub(false);
 subItem.addEventListener('mouseleave', function () {
 hovering = false;
 suppressHover = false;
-if (!subItem.contains(document.activeElement)) pinnedByClick = false;
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches || !subItem.contains(document.activeElement)) {
+pinnedByClick = false;
+}
 renderSub(false);
 });
 subItem.addEventListener('focusin', function (e) {
