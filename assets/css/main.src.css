@@ -1176,6 +1176,23 @@ address { font-style: normal; }
   }
   .inner-hero.la-firma-hero-full .hero-bg-picture img { object-position: center center; }
 }
+.inner-hero.area-hero-full { min-height: max(620px, 80svh); }
+.inner-hero.area-hero-full .area-hero-full-text { max-width: 760px; }
+.inner-hero.area-hero-full .area-hero-full-h1 { font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.6rem); margin-bottom: 24px; }
+.inner-hero.area-hero-full .inner-hero-lead { max-width: 56ch; margin-bottom: 32px; }
+.inner-hero.area-hero-full .la-firma-hero-shade {
+  background-image:
+    linear-gradient(90deg, rgba(5, 19, 32, 0.95) 0%, rgba(5, 19, 32, 0.89) 32%, rgba(5, 19, 32, 0.66) 50%, rgba(5, 19, 32, 0.14) 76%, rgba(5, 19, 32, 0.04) 100%),
+    linear-gradient(180deg, rgba(5, 19, 32, 0.35) 0%, rgba(5, 19, 32, 0) 30%, rgba(5, 19, 32, 0.22) 100%);
+}
+@media (max-width: 767px) {
+  .inner-hero.area-hero-full { min-height: max(580px, 86svh); }
+  .inner-hero.area-hero-full .area-hero-full-h1 { font-size: clamp(2rem, 7.8vw, 2.5rem); line-height: 1.1; margin-bottom: 20px; }
+  .inner-hero.area-hero-full .inner-hero-lead { font-size: 16.5px; line-height: 1.58; max-width: 100%; margin-bottom: 28px; }
+  .inner-hero.area-hero-full .la-firma-hero-shade {
+    background-image: linear-gradient(180deg, rgba(5, 19, 32, 0.8) 0%, rgba(5, 19, 32, 0.7) 50%, rgba(5, 19, 32, 0.58) 100%);
+  }
+}
 .inner-hero-side { padding-left: 28px; border-left: 1px solid rgba(181, 154, 109, 0.4); }
 .aside-large-dark { font-family: var(--font-serif); font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); line-height: 1.3; color: var(--ivory); margin-bottom: 18px; }
 .aside-small-dark { font-size: 15px; line-height: 1.65; color: #C3CEDA; margin: 0; }
