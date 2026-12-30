@@ -627,13 +627,18 @@ address { font-style: normal; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
   background-color: var(--navy);
   color: var(--ivory);
 }
 .hero-main {
+  flex: 1 0 auto;
   display: flex;
   align-items: center;
-  min-height: max(540px, calc(100svh - 150px));
+  min-height: max(540px, calc(100svh - 200px));
   padding-top: calc(var(--header-h) + 18px);
   padding-bottom: 28px;
 }
@@ -740,6 +745,7 @@ address { font-style: normal; }
 .hero-cinematic .hero-actions { animation-duration: 450ms; animation-delay: 240ms; }
 
 .hero-stats-band {
+  flex-shrink: 0;
   color: #DCE3EB;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
   padding-top: 20px;
